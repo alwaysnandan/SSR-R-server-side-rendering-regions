@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Server-Rendered Regions</div>
+    <div class="user">Hello, {{HOLDER}} &middot; <a href="/logout">Sign out</a></div>
+  </header>
+
+  <main class="dashboard">
+    <section class="card">
+      <h2>Account</h2>
+      <p class="note">
+        Sensitive values below are rendered <strong>server-side as signed images</strong>.
+        The surrounding table structure, column headers, sort controls, and Edit links
+        are normal interactive DOM (paper Section 4.5).
+      </p>
+
+      <!-- Account header: one signed image. -->
+      <figure class="protected-region"
+              data-image-digest="{{HEADER_DIGEST}}"
+              aria-labelledby="a11y-header">
+        <img class="header-img"
+             src="{{HEADER_IMG_SRC}}"
+             width="{{HEADER_IMG_W}}" height="{{HEADER_IMG_H}}"
+             alt="" aria-hidden="true"
+             data-a11y-src="{{HEADER_A11Y_SRC}}">
+        <figcaption id="a11y-header" class="sr-only"></figcaption>
+      </figure>
+
+      <!-- Transaction table: DOM chrome around per-row images. -->
+      <table class="txn-table" style="max-width:{{TABLE_WIDTH}}px">
+        <thead>
+          <tr>
+            <th class="col-date">Date <button class="sort" type="button" aria-label="Sort by date">&#9650;&#9660;</button></th>
+            <th class="col-desc">Description <button class="sort" type="button" aria-label="Sort by description">&#9650;&#9660;</button></th>
+            <th class="col-amt">Amount <button class="sort" type="button" aria-label="Sort by amount">&#9650;&#9660;</button></th>
+            <th class="col-bal">Balance</th>
+            <th class="col-actions" aria-label="Actions"></th>
+          </tr>
+        </thead>
+        <tbody>{{ROWS}}</tbody>
+        <tfoot>
+          <tr><td colspan="5" class="footer-cell"><button class="btn-view-more" type="button">View more</button></td></tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <script src="/js/client.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "server-rendered-regions",
+  "version": "0.1.0",
+  "description": "Reference prototype for Server-Rendered Sensitive Regions: a prevention architecture against client-side DOM manipulation in financial sessions.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "smoke": "node eval/smoke.js",
+    "bench": "node eval/bench.js"
+  },
+  "comment": "Zero third-party dependencies. The server, PNG encoder, bitmap font, and all tooling use only Node built-ins (http, zlib, crypto, fs, path, url). No `npm install` required. Run with: node server/index.js",
+  "engines": {
+    "node": ">=18"
+  }
+}

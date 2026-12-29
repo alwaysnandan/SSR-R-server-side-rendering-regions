@@ -1,0 +1,207 @@
+/* Minimal styling for the prototype. */
+
+:root {
+  --fg:        #1a1a1a;
+  --muted:     #666;
+  --bg:        #f5f7fb;
+  --card:      #ffffff;
+  --accent:    #113a7a;
+  --rule:      #dde2eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.topbar {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar a { color: #fff; }
+
+.dashboard {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.card h2 { margin-top: 0; }
+
+.note { color: var(--muted); }
+
+.protected-region {
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.protected-region img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.protected-region[data-integrity="FAILED"] {
+  outline: 3px solid #c00;
+  outline-offset: 4px;
+}
+
+/* Visually hidden but available to screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Login page. */
+.login {
+  max-width: 360px;
+  margin: 80px auto;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 32px;
+}
+
+.login h1 { margin: 0 0 4px; font-size: 22px; }
+.login .sub { color: var(--muted); margin: 0 0 16px; }
+.login label { display: block; margin: 12px 0; }
+.login input {
+  display: block; width: 100%;
+  padding: 8px 10px; margin-top: 4px;
+  border: 1px solid var(--rule); border-radius: 4px;
+  font: inherit;
+}
+.login button {
+  background: var(--accent); color: #fff; border: 0;
+  padding: 10px 16px; border-radius: 4px; cursor: pointer; font: inherit;
+  margin-top: 8px;
+}
+.login .hint { color: var(--muted); margin-top: 16px; font-size: 12px; }
+
+/* Transaction table (per-row architecture, paper Section 4.5). */
+.txn-table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.txn-table thead {
+  background: var(--accent);
+  color: #fff;
+}
+.txn-table thead th {
+  padding: 8px 12px;
+  font-weight: 600;
+  text-align: left;
+}
+.col-date    { width: 15%; }
+.col-desc    { width: 45%; }
+.col-amt     { width: 14%; text-align: right; }
+.col-bal     { width: 18%; text-align: right; }
+.col-actions { width:  8%; text-align: center; }
+
+.txn-row .txn-img {
+  padding: 0;
+  vertical-align: middle;
+}
+.txn-row .txn-img figure {
+  margin: 0;
+  padding: 0;
+}
+.txn-row .txn-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.txn-row .txn-actions {
+  vertical-align: middle;
+  text-align: center;
+  padding: 4px 8px;
+}
+
+.btn-link {
+  color: var(--accent);
+  text-decoration: none;
+  padding: 4px 8px;
+  display: inline-block;
+}
+.btn-link:hover { text-decoration: underline; }
+
+.sort {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  margin-left: 4px;
+  padding: 0 4px;
+}
+
+.btn-view-more {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  margin: 12px 0;
+  font: inherit;
+}
+
+.footer-cell {
+  padding: 8px 0;
+  text-align: center;
+}
+
+.protected-region[data-integrity="FAILED"] {
+  outline: 2px solid #c00;
+  outline-offset: 2px;
+}
+
+/* Mutation-visibility hook (paper Section 5.3): standalone SSR-R injects a
+   visible banner when a protected region is removed from the DOM. This is a
+   demo visibility signal, not a detection mechanism; actionable detection is
+   handled by the composed DIE layer (paper Section 4.7). */
+#srr-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fff3cd;
+  color: #664d03;
+  padding: 12px 16px;
+  border-bottom: 2px solid #ffc107;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 10000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
